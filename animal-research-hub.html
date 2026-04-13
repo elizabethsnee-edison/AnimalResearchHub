@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Animal Friends Research Hub 🐣🦋</title>
+<style>
+  /* ===== CSS VARIABLES ===== */
+  :root {
+    --sky: #E8F4FD;
+    --sun: #FFD93D;
+    --chick-yellow: #FFB830;
+    --chick-orange: #FF8C42;
+    --butterfly-purple: #A855F7;
+    --butterfly-blue: #3B82F6;
+    --caterpillar-green: #22C55E;
+    --caterpillar-dark: #16A34A;
+    --bg-home: #FFF9F0;
+    --bg-chick: #FFFBEB;
+    --bg-butterfly: #F5F3FF;
+    --card-radius: 28px;
+    --btn-radius: 20px;
+    --shadow: 0 8px 24px rgba(0,0,0,0.10);
+    --shadow-lg: 0 16px 40px rgba(0,0,0,0.14);
+    --font-head: 'Fredoka One', 'Nunito', cursive;
+    --font-body: 'Nunito', 'Comic Neue', sans-serif;
+    --min-touch: 56px;
+    --page: home;
+  }
+
+  /* ===== GOOGLE FONTS ===== */
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg-home);
+    min-height: 100vh;
+    font-size: 18px;
+    color: #2D2D2D;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  /* ===== PAGES ===== */
+  .page { display: none; min-height: 100vh; padding-bottom: 100px; }
+  .page.active { display: block; }
+
+  /* ===== TOP NAV ===== */
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: white;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    min-height: 64px;
+  }
+  .nav-home-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--sun);
+    border: none;
+    border-radius: var(--btn-radius);
+    padding: 10px 18px;
+    font-family: var(--font-head);
+    font-size: 1.1rem;
+    color: #333;
+    cursor: pointer;
+    min-height: var(--min-touch);
+    min-width: var(--min-touch);
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 12px rgba(255,217,61,0.4);
+    text-decoration: none;
+  }
+  .nav-home-btn:active { transform: scale(0.95); }
+  .nav-title {
+    font-family: var(--font-head);
+    font-size: 1.3rem;
+    color: #333;
+    flex: 1;
+    text-align: center;
+  }
+  .nav-spacer { width: 100px; }
+
+  /* ===== HERO SECTION ===== */
+  .hero {
+    text-align: center;
+    padding: 40px 20px 20px;
+    background: linear-gradient(180deg, #FFF9F0 0%, #FFF3D6 100%);
+  }
+  .hero-emoji { font-size: 5rem; display: block; margin-bottom: 10px; animation: bounce 2s infinite; }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    color: #333;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    color: #666;
+    max-width: 500px;
+    margin: 0 auto 28px;
+    font-weight: 600;
+  }
+
+  /* ===== HOME ANIMAL CARDS ===== */
+  .animal-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 32px 24px 48px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .animal-card-row {
+    display: flex;
+    gap: 28px;
+    flex-direction: column;
+  }
+  .animal-card {
+    border: none;
+    border-radius: var(--card-radius);
+    padding: 44px 36px 52px;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: var(--shadow-lg);
+    display: block;
+    width: 100%;
+    min-height: 280px;
+    position: relative;
+    overflow: hidden;
+  }
+  .animal-card:hover { transform: translateY(-4px); box-shadow: 0 24px 56px rgba(0,0,0,0.18); }
+  .animal-card:active { transform: scale(0.97); }
+  .animal-card.chick {
+    background: linear-gradient(135deg, #FFD93D 0%, #FFB830 60%, #FF8C42 100%);
+    color: white;
+  }
+  .animal-card.butterfly {
+    background: linear-gradient(135deg, #A855F7 0%, #6366F1 60%, #3B82F6 100%);
+    color: white;
+  }
+  .animal-card-emoji { font-size: 6rem; display: block; margin-bottom: 16px; }
+  .animal-card h2 {
+    font-family: var(--font-head);
+    font-size: 2.6rem;
+    margin-bottom: 10px;
+  }
+  .animal-card p { font-size: 1.2rem; opacity: 0.95; font-weight: 700; }
+  .card-arrow {
+    position: absolute;
+    bottom: 20px;
+    right: 24px;
+    font-size: 2rem;
+    opacity: 0.7;
+  }
+  .tap-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-weight: 800;
+    font-size: 1rem;
+    pointer-events: none;
+  }
+
+  /* ===== COMPARE CARD ===== */
+  .compare-card {
+    border: none;
+    border-radius: var(--card-radius);
+    padding: 28px;
+    cursor: pointer;
+    text-align: center;
+    background: linear-gradient(135deg, #22C55E 0%, #059669 100%);
+    color: white;
+    box-shadow: var(--shadow);
+    display: block;
+    width: 100%;
+    min-height: 120px;
+    transition: transform 0.2s;
+  }
+  .compare-card:active { transform: scale(0.97); }
+  .compare-card h2 { font-family: var(--font-head); font-size: 1.8rem; }
+  .compare-card p { font-size: 1rem; opacity: 0.95; font-weight: 700; margin-top: 6px; }
+
+  /* ===== ANIMAL PAGE HEADER ===== */
+  .animal-header {
+    padding: 32px 20px 24px;
+    text-align: center;
+    position: relative;
+  }
+  .animal-header.chick-bg { background: linear-gradient(180deg, #FFF9EB 0%, #FFF3CC 100%); }
+  .animal-header.butterfly-bg { background: linear-gradient(180deg, #F5F3FF 0%, #EDE9FE 100%); }
+  .animal-header-emoji { font-size: 6rem; display: block; margin-bottom: 8px; }
+  .animal-header h1 {
+    font-family: var(--font-head);
+    font-size: clamp(2.2rem, 8vw, 3.5rem);
+    margin-bottom: 10px;
+  }
+  .chick-text { color: var(--chick-orange); }
+  .butterfly-text { color: var(--butterfly-purple); }
+  .intro-bubble {
+    background: white;
+    border-radius: 20px;
+    padding: 18px 22px;
+    margin: 16px auto 0;
+    max-width: 550px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #444;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    line-height: 1.6;
+  }
+
+  /* ===== TOPIC BUTTONS ===== */
+  .topic-nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    padding: 20px 16px 8px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .topic-nav::-webkit-scrollbar { display: none; }
+  .topic-btn {
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 22px;
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    min-height: var(--min-touch);
+    transition: transform 0.15s, box-shadow 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+  }
+  .topic-btn:active { transform: scale(0.95); }
+  .topic-btn.active-topic { transform: scale(1.06); box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+
+  /* Chick topic colors */
+  .chick-topic-1 { background: #FFD93D; color: #333; }
+  .chick-topic-2 { background: #FFB830; color: #333; }
+  .chick-topic-3 { background: #FF8C42; color: white; }
+  .chick-topic-4 { background: #EF4444; color: white; }
+  .chick-topic-5 { background: #F97316; color: white; }
+
+  /* Butterfly topic colors */
+  .bf-topic-1 { background: #A855F7; color: white; }
+  .bf-topic-2 { background: #6366F1; color: white; }
+  .bf-topic-3 { background: #3B82F6; color: white; }
+  .bf-topic-4 { background: #22C55E; color: white; }
+  .bf-topic-5 { background: #F59E0B; color: white; }
+
+  /* ===== CONTENT SECTION ===== */
+  .content-section {
+    display: none;
+    padding: 8px 16px 20px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .content-section.active-section { display: block; }
+
+  /* ===== CONTENT CARD ===== */
+  .content-card {
+    background: white;
+    border-radius: var(--card-radius);
+    padding: 28px 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .content-card h2 {
+    font-family: var(--font-head);
+    font-size: 1.9rem;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .content-card p {
+    font-size: 1.1rem;
+    line-height: 1.75;
+    color: #444;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .content-card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .content-card ul li {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #444;
+    padding: 10px 0 10px 36px;
+    border-bottom: 1px dashed #eee;
+    position: relative;
+    line-height: 1.5;
+  }
+  .content-card ul li::before {
+    content: attr(data-icon);
+    position: absolute;
+    left: 0;
+    font-size: 1.4rem;
+  }
+
+  /* ===== DID YOU KNOW ===== */
+  .did-you-know {
+    background: linear-gradient(135deg, #FFF9C4, #FFE082);
+    border-radius: 20px;
+    padding: 22px 20px;
+    margin: 16px 0;
+    cursor: pointer;
+    border: 3px solid #FFD93D;
+    transition: transform 0.15s;
+  }
+  .did-you-know:active { transform: scale(0.98); }
+  .did-you-know h3 {
+    font-family: var(--font-head);
+    font-size: 1.4rem;
+    color: #B45309;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .did-you-know p { font-size: 1.05rem; color: #92400E; font-weight: 700; }
+  .did-you-know .reveal-text { display: none; margin-top: 10px; }
+  .did-you-know.revealed .reveal-text { display: block; }
+  .did-you-know .tap-to-reveal { font-size: 0.9rem; opacity: 0.75; margin-top: 8px; }
+  .did-you-know.revealed .tap-to-reveal { display: none; }
+
+  /* ===== FACT CHIPS ===== */
+  .fact-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .fact-chip {
+    background: #F3F4F6;
+    border-radius: 50px;
+    padding: 10px 18px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #374151;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.15s;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .fact-chip:active, .fact-chip.flipped {
+    background: #333;
+    color: white;
+    border-color: #333;
+    transform: scale(1.04);
+  }
+
+  /* ===== QUIZ SECTION ===== */
+  .quiz-card {
+    background: white;
+    border-radius: var(--card-radius);
+    padding: 28px 24px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .quiz-card h2 {
+    font-family: var(--font-head);
+    font-size: 1.9rem;
+    margin-bottom: 8px;
+    color: #333;
+  }
+  .quiz-question {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #444;
+    margin: 16px 0 20px;
+    line-height: 1.5;
+  }
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .quiz-option {
+    border: 3px solid #E5E7EB;
+    background: #F9FAFB;
+    border-radius: 18px;
+    padding: 18px 12px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    min-height: var(--min-touch);
+    transition: all 0.2s;
+    color: #333;
+  }
+  .quiz-option:active { transform: scale(0.97); }
+  .quiz-option.correct { background: #D1FAE5; border-color: #10B981; color: #065F46; }
+  .quiz-option.wrong { background: #FEE2E2; border-color: #EF4444; color: #7F1D1D; }
+  .quiz-feedback {
+    display: none;
+    font-size: 1.3rem;
+    font-weight: 900;
+    padding: 14px;
+    border-radius: 14px;
+    margin-top: 12px;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct-fb { background: #D1FAE5; color: #065F46; }
+  .quiz-feedback.wrong-fb { background: #FEE2E2; color: #7F1D1D; }
+  .quiz-next-btn {
+    display: none;
+    margin: 20px auto 0;
+    background: linear-gradient(135deg, #FF8C42, #FFB830);
+    border: none;
+    border-radius: 50px;
+    padding: 20px 40px;
+    font-family: var(--font-head);
+    font-size: 1.5rem;
+    color: white;
+    cursor: pointer;
+    min-height: 64px;
+    width: 100%;
+    box-shadow: 0 6px 20px rgba(255,140,66,0.5);
+    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 0.3px;
+  }
+  .quiz-next-btn.show { display: block; }
+  .quiz-next-btn:hover { box-shadow: 0 8px 28px rgba(255,140,66,0.65); }
+  .quiz-next-btn:active { transform: scale(0.97); }
+
+  /* ===== NOTES SECTION ===== */
+  .notes-card {
+    background: linear-gradient(135deg, #F0FDF4, #DCFCE7);
+    border-radius: var(--card-radius);
+    padding: 28px 24px;
+    box-shadow: var(--shadow);
+    border: 3px solid #86EFAC;
+  }
+  .notes-card h2 {
+    font-family: var(--font-head);
+    font-size: 1.8rem;
+    color: #166534;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .note-prompt {
+    margin-bottom: 14px;
+  }
+  .note-prompt label {
+    display: block;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #166534;
+    margin-bottom: 6px;
+  }
+  .note-prompt textarea {
+    width: 100%;
+    border: 2px solid #86EFAC;
+    border-radius: 14px;
+    padding: 14px;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #333;
+    background: white;
+    resize: vertical;
+    min-height: 64px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .note-prompt textarea:focus { border-color: #22C55E; }
+  .save-notes-btn {
+    background: linear-gradient(135deg, #16A34A, #22C55E);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 20px 32px;
+    font-family: var(--font-head);
+    font-size: 1.5rem;
+    cursor: pointer;
+    width: 100%;
+    min-height: 64px;
+    margin-top: 16px;
+    box-shadow: 0 6px 20px rgba(22,163,74,0.45);
+    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 0.3px;
+  }
+  .save-notes-btn:hover { box-shadow: 0 8px 28px rgba(22,163,74,0.6); }
+  .save-notes-btn:active { transform: scale(0.97); }
+  .save-notes-btn:active { transform: scale(0.97); }
+
+  /* ===== BADGE ===== */
+  .badge-section {
+    text-align: center;
+    padding: 20px;
+  }
+  .badge-card {
+    background: white;
+    border-radius: var(--card-radius);
+    padding: 32px 24px;
+    box-shadow: var(--shadow-lg);
+    max-width: 400px;
+    margin: 0 auto;
+    border: 4px solid var(--sun);
+  }
+  .badge-emoji { font-size: 5rem; display: block; margin-bottom: 10px; }
+  .badge-card h2 {
+    font-family: var(--font-head);
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 8px;
+  }
+  .badge-card p { font-size: 1.1rem; color: #666; font-weight: 700; }
+  .badge-stars { font-size: 2.5rem; letter-spacing: 4px; margin: 14px 0; }
+  .next-animal-btn {
+    background: linear-gradient(135deg, #A855F7, #6366F1);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 18px 32px;
+    font-family: var(--font-head);
+    font-size: 1.3rem;
+    cursor: pointer;
+    width: 100%;
+    min-height: var(--min-touch);
+    margin-top: 16px;
+    box-shadow: 0 6px 18px rgba(168,85,247,0.35);
+    transition: transform 0.15s;
+  }
+  .next-animal-btn:active { transform: scale(0.97); }
+
+  /* ===== COMPARE PAGE ===== */
+  .compare-header {
+    background: linear-gradient(135deg, #22C55E, #16A34A);
+    padding: 32px 20px;
+    text-align: center;
+    color: white;
+  }
+  .compare-header h1 {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 7vw, 3rem);
+    margin-bottom: 8px;
+  }
+  .compare-header p { font-size: 1.1rem; font-weight: 700; opacity: 0.95; }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 0 16px;
+  }
+  .compare-col {
+    background: white;
+    border-radius: 20px 0 0 20px;
+    padding: 20px 16px;
+    box-shadow: var(--shadow);
+  }
+  .compare-col:last-child { border-radius: 0 20px 20px 0; border-left: 2px dashed #E5E7EB; }
+  .compare-col-head {
+    text-align: center;
+    font-family: var(--font-head);
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid;
+  }
+  .compare-col:first-child .compare-col-head { border-color: #FFB830; color: #B45309; }
+  .compare-col:last-child .compare-col-head { border-color: #A855F7; color: #6B21A8; }
+  .compare-row {
+    padding: 12px 0;
+    border-bottom: 1px dashed #F3F4F6;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #444;
+    line-height: 1.4;
+  }
+  .compare-category {
+    background: #F9FAFB;
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    font-weight: 900;
+    color: #6B7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 12px 0 4px;
+    text-align: center;
+  }
+  .same-section {
+    max-width: 700px;
+    margin: 16px auto;
+    padding: 0 16px 32px;
+  }
+  .same-card {
+    background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
+    border-radius: var(--card-radius);
+    padding: 24px;
+    border: 3px solid #86EFAC;
+    box-shadow: var(--shadow);
+  }
+  .same-card h2 {
+    font-family: var(--font-head);
+    font-size: 1.7rem;
+    color: #166534;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .same-card ul { list-style: none; padding: 0; }
+  .same-card ul li {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #166534;
+    padding: 10px 0 10px 36px;
+    position: relative;
+    border-bottom: 1px dashed #86EFAC;
+  }
+  .same-card ul li::before { content: "✅"; position: absolute; left: 0; }
+
+  /* ===== BOTTOM NAV ===== */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 8px 10px 12px;
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.10);
+    z-index: 100;
+  }
+  .bottom-nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 8px 14px;
+    border-radius: 14px;
+    min-height: var(--min-touch);
+    min-width: 64px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #9CA3AF;
+    transition: all 0.15s;
+    font-family: var(--font-body);
+  }
+  .bottom-nav-btn .icon { font-size: 1.6rem; }
+  .bottom-nav-btn.active-nav { background: #F3F4F6; color: #333; }
+  .bottom-nav-btn:active { transform: scale(0.92); }
+
+  /* ===== RESOURCES SECTION ===== */
+  .resource-card {
+    background: white;
+    border-radius: 20px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s, box-shadow 0.15s;
+    cursor: pointer;
+  }
+  a.resource-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.13); }
+  a.resource-card:active { transform: scale(0.98); }
+  .resource-icon { font-size: 2.5rem; flex-shrink: 0; }
+  .resource-info h3 { font-size: 1rem; font-weight: 900; color: #333; margin-bottom: 4px; }
+  .resource-info p { font-size: 0.9rem; color: #666; font-weight: 600; line-height: 1.4; }
+  .resource-type {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    background: #F3F4F6;
+    color: #6B7280;
+    border-radius: 50px;
+    padding: 4px 10px;
+    margin-bottom: 6px;
+  }
+
+  /* ===== LIFECYCLE VISUAL ===== */
+  .lifecycle {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 20px 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .lifecycle-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 70px;
+  }
+  .lifecycle-emoji { font-size: 3rem; }
+  .lifecycle-label {
+    font-size: 0.9rem;
+    font-weight: 900;
+    color: #444;
+    text-align: center;
+  }
+  .lifecycle-arrow {
+    font-size: 1.8rem;
+    color: #D1D5DB;
+    flex-shrink: 0;
+  }
+
+  /* ===== SECTION LABELS ===== */
+  .section-label {
+    font-family: var(--font-head);
+    font-size: 1.1rem;
+    text-align: center;
+    padding: 12px 20px 0;
+    color: #9CA3AF;
+    letter-spacing: 1px;
+  }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-bar {
+    height: 8px;
+    background: #F3F4F6;
+    border-radius: 50px;
+    margin: 0 20px 16px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 50px;
+    background: linear-gradient(90deg, #FFD93D, #FFB830);
+    transition: width 0.4s ease;
+    width: 20%;
+  }
+  .progress-fill.butterfly { background: linear-gradient(90deg, #A855F7, #6366F1); }
+
+  /* ===== CONFETTI (simple) ===== */
+  .confetti-container {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 999;
+    display: none;
+  }
+  .confetti-container.show { display: block; }
+  .confetti-piece {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    animation: fall 2.5s linear forwards;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (min-width: 600px) {
+    .animal-card-row { flex-direction: row; }
+    .quiz-options { grid-template-columns: 1fr 1fr; }
+    .topic-nav { justify-content: center; overflow-x: visible; flex-wrap: wrap; }
+  }
+  @media (min-width: 900px) {
+    body { font-size: 19px; }
+    .animal-card-emoji { font-size: 7rem; }
+    .animal-card { min-height: 340px; padding: 52px 40px 60px; }
+    .animal-card h2 { font-size: 3rem; }
+    .content-card { padding: 36px 32px; }
+    .hero { padding: 60px 40px 36px; }
+    .hero h1 { font-size: 4.5rem; }
+    .hero p { font-size: 1.5rem; margin-bottom: 36px; }
+    .hero-emoji { font-size: 6rem; }
+    .bottom-nav-btn { font-size: 0.85rem; }
+    .animal-cards { padding: 40px 40px 60px; gap: 32px; }
+    .compare-card { min-height: 140px; }
+    .compare-card h2 { font-size: 2.2rem; }
+  }
+
+  /* ===== ANIMATIONS ===== */
+  .page.active .content-card,
+  .page.active .notes-card,
+  .page.active .quiz-card {
+    animation: slideUp 0.3s ease both;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .content-section.active-section .content-card:nth-child(1) { animation-delay: 0.05s; }
+  .content-section.active-section .content-card:nth-child(2) { animation-delay: 0.1s; }
+  .content-section.active-section .content-card:nth-child(3) { animation-delay: 0.15s; }
+  /* ===== READ ALOUD BUTTON ===== */
+  .read-aloud-bar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 8px 16px 0;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .read-aloud-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 20px;
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    min-height: 48px;
+    background: #EFF6FF;
+    color: #1D4ED8;
+    border: 2px solid #BFDBFE;
+    transition: all 0.15s;
+    box-shadow: 0 2px 8px rgba(59,130,246,0.15);
+  }
+  .read-aloud-btn:hover { background: #DBEAFE; border-color: #93C5FD; }
+  .read-aloud-btn:active { transform: scale(0.95); }
+  .read-aloud-btn.speaking {
+    background: #FEF3C7;
+    color: #92400E;
+    border-color: #FCD34D;
+    animation: pulse-glow 1.2s ease-in-out infinite;
+  }
+  .read-aloud-btn .btn-icon { font-size: 1.3rem; }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 2px 8px rgba(251,191,36,0.3); }
+    50% { box-shadow: 0 4px 20px rgba(251,191,36,0.7); }
+  }
+
+  /* Read aloud button inside content cards (compact version) */
+  .card-read-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    border-radius: 50px;
+    padding: 8px 16px;
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    min-height: 40px;
+    background: #EFF6FF;
+    color: #1D4ED8;
+    border: 2px solid #BFDBFE;
+    transition: all 0.15s;
+    margin-top: 12px;
+    float: right;
+  }
+  .card-read-btn:hover { background: #DBEAFE; }
+  .card-read-btn.speaking { background: #FEF3C7; color: #92400E; border-color: #FCD34D; }
+  .card-read-btn:active { transform: scale(0.95); }
+</style>
+</head>
+<body>
+
+<!-- ===== CONFETTI ===== -->
+<div class="confetti-container" id="confetti"></div>
+
+<!-- ===== HOME PAGE ===== -->
+<div id="page-home" class="page active">
+  <nav class="top-nav">
+    <div style="width:100px"></div>
+    <span class="nav-title">🌟 Animal Friends</span>
+    <div style="width:100px"></div>
+  </nav>
+
+  <div class="hero">
+    <span class="hero-emoji">🔬</span>
+    <h1>Animal Research Hub!</h1>
+    <p>Pick an animal to learn all about it!</p>
+  </div>
+
+  <div class="animal-cards">
+    <div class="animal-card-row">
+      <button class="animal-card chick" onclick="showPage('chick')">
+        <span class="animal-card-emoji">🐣</span>
+        <h2>Chicks!</h2>
+        <p>Learn about baby chickens</p>
+        <div class="tap-hint">👆 Tap to Explore!</div>
+        <span class="card-arrow">→</span>
+      </button>
+      <button class="animal-card butterfly" onclick="showPage('butterfly')">
+        <span class="animal-card-emoji">🦋</span>
+        <h2>Caterpillars & Butterflies!</h2>
+        <p>See the amazing life cycle</p>
+        <div class="tap-hint">👆 Tap to Explore!</div>
+        <span class="card-arrow">→</span>
+      </button>
+    </div>
+    <button class="compare-card" onclick="showPage('compare')">
+      <h2>🔍 Compare Both Animals!</h2>
+      <p>How are they the same? How are they different?</p>
+    </button>
+  </div>
+</div>
+
+<!-- ===== CHICK PAGE ===== -->
+<div id="page-chick" class="page">
+  <nav class="top-nav">
+    <button class="nav-home-btn" onclick="showPage('home')">🏠 Home</button>
+    <span class="nav-title">🐣 Chicks</span>
+    <div class="nav-spacer"></div>
+  </nav>
+
+  <div class="animal-header chick-bg">
+    <span class="animal-header-emoji">🐣</span>
+    <h1 class="chick-text">Chicks!</h1>
+    <div class="intro-bubble">
+      A <strong>chick</strong> is a baby chicken! 🐥 They start as tiny eggs and grow into fluffy, chirping babies. Let's learn all about them!
+    </div>
+  </div>
+
+  <div class="progress-bar" id="chick-progress">
+    <div class="progress-fill" id="chick-progress-fill" style="width:20%"></div>
+  </div>
+
+  <!-- Read Aloud Button -->
+  <div class="read-aloud-bar">
+    <button class="read-aloud-btn" id="chick-read-btn" onclick="togglePageReadAloud('chick')">
+      <span class="btn-icon">🔊</span>
+      <span class="btn-label">Read To Me!</span>
+    </button>
+  </div>
+  <div class="topic-nav">
+    <button class="topic-btn chick-topic-1 active-topic" onclick="showChickTopic('habitat', this)">🏡 Habitat</button>
+    <button class="topic-btn chick-topic-2" onclick="showChickTopic('diet', this)">🌽 Diet</button>
+    <button class="topic-btn chick-topic-3" onclick="showChickTopic('looks', this)">👀 Looks</button>
+    <button class="topic-btn chick-topic-4" onclick="showChickTopic('babies', this)">🥚 Babies</button>
+    <button class="topic-btn chick-topic-5" onclick="showChickTopic('facts', this)">⭐ Fun Facts</button>
+    <button class="topic-btn" style="background:#0EA5E9;color:white;" onclick="showChickTopic('resources', this)">📚 Videos &amp; Books</button>
+  </div>
+
+  <!-- HABITAT -->
+  <div id="chick-habitat" class="content-section active-section">
+    <div class="content-card">
+      <h2>🏡 Where Do Chicks Live?</h2>
+      <p>Chicks live on <strong>farms</strong>! Their home is called a <strong>chicken coop</strong> — a cozy little house with nests made of soft hay.</p>
+      <ul>
+        <li data-icon="🌾">They live on farms in warm, sheltered coops.</li>
+        <li data-icon="🏠">A coop keeps them safe from wind and rain.</li>
+        <li data-icon="🌡️">Chicks need it to be warm — about 95°F when they're tiny.</li>
+        <li data-icon="🌍">Chickens can be found all over the world.</li>
+        <li data-icon="🌿">They love to peck and scratch in the dirt outside.</li>
+      </ul>
+    </div>
+    <div style="text-align:center; margin-bottom:20px;">
+      <img src="https://homesteadandchill.com/wp-content/uploads/2025/09/chicken-coop-supplies-solar-light-fan.jpg"
+           alt="A chicken coop on a farm"
+           style="width:100%; max-width:480px; border-radius:20px; box-shadow:0 8px 24px rgba(0,0,0,0.12);">
+      <p style="margin-top:10px; font-size:0.95rem; color:#888; font-weight:700;">A chicken coop — where chicks live!</p>
+    </div>
+    <div class="did-you-know" onclick="this.classList.toggle('revealed')">
+      <h3>💡 Did You Know?</h3>
+      <p class="tap-to-reveal">👆 Tap to find out!</p>
+      <p class="reveal-text">Baby chicks need a special lamp called a <strong>heat lamp</strong> to stay warm — just like a little sun above their heads!</p>
+    </div>
+  </div>
+
+  <!-- DIET -->
+  <div id="chick-diet" class="content-section">
+    <div class="content-card">
+      <h2>🌽 What Do Chicks Eat?</h2>
+      <p>Chicks eat <strong>lots of different things</strong>! They are <strong>omnivores</strong> — that means they eat both plants AND tiny bugs.</p>
+      <p>Chicks also eat:</p>
+      <ul>
+        <li data-icon="🌾">Special chick food called "chick starter" feed.</li>
+        <li data-icon="🌿">Tiny seeds and grains.</li>
+        <li data-icon="🪲">Small bugs and worms.</li>
+        <li data-icon="💧">Lots and lots of clean water.</li>
+        <li data-icon="🌱">Small bits of greens and grass.</li>
+      </ul>
+      <div style="background:#FEF3C7; border-radius:14px; padding:16px; margin-top:14px;">
+        <p style="margin:0; color:#92400E;"><strong>🌱 Herbivore</strong> = eats only plants<br>
+        <strong>🍖 Carnivore</strong> = eats only animals<br>
+        <strong>🍽️ Omnivore</strong> = eats BOTH! (That's chicks!)</p>
+      </div>
+    </div>
+    <div class="did-you-know" onclick="this.classList.toggle('revealed')">
+      <h3>💡 Did You Know?</h3>
+      <p class="tap-to-reveal">👆 Tap to find out!</p>
+      <p class="reveal-text">Chicks don't have teeth! They swallow tiny pebbles called <strong>grit</strong> to help grind up their food inside their tummy!</p>
+    </div>
+    <div style="text-align:center; margin-bottom:20px;">
+      <img src="https://www.hachettebookgroup.com/wp-content/uploads/2023/05/Storey_10-3133-c-Gail-Damerow_Storeys-Guide-to-Raising-Chickens.jpg?resize=1024,1024"
+           alt="Chickens eating and foraging"
+           style="width:100%; max-width:400px; border-radius:20px; box-shadow:0 8px 24px rgba(0,0,0,0.12);">
+      <p style="margin-top:10px; font-size:0.95rem; color:#888; font-weight:700;">Chickens love to forage for food!</p>
+    </div>
+  </div>
+
+  <!-- LOOKS -->
+  <div id="chick-looks" class="content-section">
+    <div class="content-card">
+      <h2>👀 What Do Chicks Look Like?</h2>
+      <p>Baby chicks are <strong>tiny and super fluffy</strong>! Chicks have:</p>
+      <ul>
+        <li data-icon="💛">Bright yellow, fluffy baby feathers (called "down").</li>
+        <li data-icon="🐾">Two small wings and two little feet with claws.</li>
+        <li data-icon="👃">A small, pointed orange beak for pecking food.</li>
+        <li data-icon="👁️">Round, bright eyes on the sides of their head.</li>
+        <li data-icon="📏">About the size of your fist when they're born.</li>
+        <li data-icon="🔄">As they grow, fluffy down is replaced by real feathers.</li>
+      </ul>
+    </div>
+    <div style="text-align:center; margin-bottom:20px;">
+      <img src="https://www.mypetchicken.com/cdn/shop/articles/baby_chick.jpg?v=1694122573"
+           alt="A fluffy yellow baby chick"
+           style="width:100%; max-width:360px; border-radius:20px; box-shadow:0 8px 24px rgba(0,0,0,0.12);">
+      <p style="margin-top:10px; font-size:0.95rem; color:#888; font-weight:700;">A real baby chick!</p>
+    </div>
+  </div>
+  </div>
+
+  <!-- BABIES -->
+  <div id="chick-babies" class="content-section">
+    <div class="content-card">
+      <h2>🥚 How Are Chicks Born?</h2>
+      <p>Chicks start life inside an <strong>egg</strong>! The mama hen sits on her eggs to keep them warm. After <strong>21 days</strong>, the chick is ready to hatch! 🐣</p>
+    </div>
+    <div class="lifecycle">
+      <div class="lifecycle-step">
+        <span class="lifecycle-emoji">🥚</span>
+        <span class="lifecycle-label">Egg laid by Mama Hen</span>
+      </div>
+      <span class="lifecycle-arrow">→</span>
+      <div class="lifecycle-step">
+        <span class="lifecycle-emoji">🌡️</span>
+        <span class="lifecycle-label">Mama sits on egg (21 days)</span>
+      </div>
+      <span class="lifecycle-arrow">→</span>
+      <div class="lifecycle-step">
+        <span class="lifecycle-emoji">💥</span>
+        <span class="lifecycle-label">Chick pecks out!</span>
+      </div>
+      <span class="lifecycle-arrow">→</span>
+      <div class="lifecycle-step">
+        <span class="lifecycle-emoji">🐣</span>
+        <span class="lifecycle-label">Baby Chick!</span>
+      </div>
+    </div>
+    <div class="content-card">
+      <ul>
+        <li data-icon="🐔">The mama hen is called a "hen." The daddy is called a "rooster."</li>
+        <li data-icon="🥚">The hen lays eggs in a cozy nest of straw.</li>
+        <li data-icon="🌡️">She keeps them warm by sitting on them — this is called "brooding."</li>
+        <li data-icon="💥">The chick uses a tiny tooth (egg tooth!) to peck its way out.</li>
+        <li data-icon="🐣">Newborn chicks are wet but dry off quickly into fluffy babies.</li>
+        <li data-icon="❤️">Mama hen clucks softly to talk to her babies.</li>
+      </ul>
+    </div>
+    <div style="text-align:center; margin-bottom:20px;">
+      <img src="https://www.learnaboutnature.com/wp-content/uploads/Chicken-Life-Cycle.jpg"
+           alt="The life cycle of a chicken showing egg, chick, and adult hen"
+           style="width:100%; max-width:480px; border-radius:20px; box-shadow:0 8px 24px rgba(0,0,0,0.12);"
+      >
+      <p style="margin-top:10px; font-size:0.95rem; color:#888; font-weight:700;">The life cycle of a chicken!</p>
+    </div>
+    <div class="did-you-know" onclick="this.classList.toggle('revealed')">
+      <h3>💡 Did You Know?</h3>
+      <p class="tap-to-reveal">👆 Tap to find out!</p>
+      <p class="reveal-text">Chicks can <strong>peep</strong> (cheep!) to their mama through the shell BEFORE they even hatch! The mama hen answers back! 💬🥚</p>
+    </div>
+  </div>
+
+  <!-- FUN FACTS + QUIZ + NOTES + BADGE -->
+  <div id="chick-facts" class="content-section">
+    <div class="content-card">
+      <h2>⭐ Amazing Chick Facts!</h2>
+      <ul>
+        <li data-icon="🌍">There are MORE chickens on Earth than any other bird — over 30 billion.</li>
+        <li data-icon="🗣️">Hens make over 30 different sounds to talk to their chicks.</li>
+        <li data-icon="🦷">Chicks have a tiny "egg tooth" that falls off after hatching.</li>
+        <li data-icon="👁️">Chickens can see in color — just like us.</li>
+        <li data-icon="💤">Chickens dream when they sleep, just like dogs and people.</li>
+        <li data-icon="⏱️">A hen can lay up to 250 eggs a year.</li>
+      </ul>
+    </div>
+    <div style="text-align:center; margin-bottom:20px;">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMpKxQuDZTGcMpy-9tiiArXxopir30NywtbA&s"
+           alt="Fun facts about chickens"
+           style="width:100%; max-width:400px; border-radius:20px; box-shadow:0 8px 24px rgba(0,0,0,0.12);">
+    </div>
+
+    <!-- QUIZ -->
+    <div class="quiz-card" id="chick-quiz">
+      <h2>🎯 Quick Quiz!</h2>
+      <p class="quiz-question" id="chick-q-text">How long does it take for a chick egg to hatch?</p>
+      <div class="quiz-options" id="chick-q-options">
+        <button class="quiz-option" onclick="checkAnswer(this, false, 'chick')">7 days</button>
+        <button class="quiz-option" onclick="checkAnswer(this, true, 'chick')">21 days</button>
+        <button class="quiz-option" onclick="checkAnswer(this, false, 'chick')">50 days</button>
+        <button class="quiz-option" onclick="checkAnswer(this, false, 'chick')">1 day</button>
+      </div>
+      <div class="quiz-feedback" id="chick-feedback"></div>
+      <button class="quiz-next-btn" id="chick-next-btn" onclick="showChickBadge()">Great job! 🎉</button>
+    </div>
+
+    <!-- BADGE -->
+    <div class="badge-section" id="chick-badge" style="display:none;">
+      <div class="badge-card">
+        <span class="badge-emoji">🏆</span>
+        <h2>Chick Expert!</h2>
+        <div class="badge-stars">⭐⭐⭐</div>
+        <p>Amazing work! You learned everything about chicks!</p>
+        <button class="next-animal-btn" onclick="showPage('butterfly')">Learn About Butterflies! 🦋</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resources (always visible in facts section logic — shown via a separate tab) -->
+  <!-- CHICK RESOURCES -->
+  <div id="chick-resources" class="content-section">
+    <div class="content-card">
+      <h2>📺 Videos &amp; Books!</h2>
+    </div>
+
+    <a class="resource-card" href="https://www.youtube.com/watch?v=F38tIGO5TFY" target="_blank" rel="noopener">
+      <span class="resource-icon">▶️</span>
+      <div class="resource-info">
+        <span class="resource-type">VIDEO — YouTube</span>
+        <h3>Baby Chick Hatching</h3>
+        <p>Watch a real chick peck its way out of an egg — up close and amazing!</p>
+      </div>
+    </a>
+
+    <a class="resource-card" href="https://www.youtube.com/watch?v=itjWSotbmGk" target="_blank" rel="noopener">
+      <span class="resource-icon">▶️</span>
+      <div class="resource-info">
+        <span class="resource-type">VIDEO — YouTube</span>
+        <h3>Life Cycle of a Chicken</h3>
+        <p>See the full life cycle of a chicken from egg to grown-up hen!</p>
+      </div>
+    </a>
+
+    <a class="resource-card" href="https://www.youtube.com/watch?v=81QHT93p8vg" target="_blank" rel="noopener">
+      <span class="resource-icon">▶️</span>
+      <div class="resource-info">
+        <span class="resource-type">VIDEO — YouTube</span>
+        <h3>From Egg to Chicken</h3>
+        <p>A great video showing every stage of a chick growing up — perfect for research!</p>
+      </div>
+    </a>
+
+    <a class="resource-card" href="https://drive.google.com/file/d/1WIdoAksBmkWgwtU22gPmbtpmgg1PaPEC/view?usp=sharing" target="_blank" rel="noopener">
+      <span class="resource-icon">📰</span>
+      <div class="resource-info">
+        <span class="resource-type">ARTICLE — Twinkl</span>
+        <h3>Twinkl: All About Chicks</h3>
+        <p>A colorful, simple reading page all about chicks — great for beginning readers!</p>
+      </div>
+    </a>
+
+    <a class="resource-card" href="https://drive.google.com/file/d/1tifpEu491xljB6tVhVCYuUjpWaadofR5/view?usp=sharing" target="_blank" rel="noopener">
+      <span class="resource-icon">📖</span>
+      <div class="resource-info">
+        <span class="resource-type">BOOK — Digital</span>
+        <h3>Hatching Eggs Book</h3>
+        <p>Read along and learn all about what happens when eggs hatch!</p>
+      </div>
+    </a>
+
+    <a class="resource-card" href="https://www.youtube.com/watch?v=C_jFbNxMtSQ" target="_blank" rel="noopener">
+      <span class="resource-icon">📖</span>
+      <div class="resource-info">
+        <span class="resource-type">BOOK READ ALOUD — YouTube</span>
+        <h3>Chickens Aren't the Only Ones</h3>
+        <p>A read-aloud of this classic book about all the animals that hatch from eggs!</p>
+      </div>
+    </a>
+
+    <a class="resource-card" href="https://www.youtube.com/watch?v=owCeTZNF8cQ" target="_blank" rel="noopener">
+      <span class="resource-icon">📖</span>
+      <div class="resource-info">
+        <span class="resource-type">BOOK READ ALOUD — YouTube</span>
+        <h3>An Egg Is Quiet</h3>
+        <p>A beautiful read-aloud with stunning illustrations about all kinds of eggs!</p>
+      </div>
+    </a>
+  </div>
+
+</div><!-- END CHICK PAGE -->
+
+<!-- ===== BUTTERFLY / CATERPILLAR PAGE ===== -->
+<div id="page-butterfly" class="page">
+  <nav class="top-nav">
+    <button class="nav-home-btn" onclick="showPage('home')">🏠 Home</button>
+    <span class="nav-title">🦋 Butterflies</span>
+    <div class="nav-spacer"></div>
+  </nav>
+
+  <div class="animal-header butterfly-bg">
+    <span class="animal-header-emoji">🦋</span>
+    <h1 class="butterfly-text">Caterpillars & Butterflies!</h1>
+    <div class="intro-bubble">
+      Did you know a caterpillar <strong>transforms</strong> into a butterfly? 🐛➔🦋 It's one of nature's most magical mysteries! Let's explore!
+    </div>
+  </div>
+
+  <div class="progress-bar" id="bf-progress">
+    <div class="progress-fill butterfly" id="bf-progress-fill" style="width:20%"></div>
+  </div>
+
+  <!-- Read Aloud Button -->
+  <div class="read-aloud-bar">
+    <button class="read-aloud-btn" id="bf-read-btn" onclick="togglePageReadAloud('bf')">
+      <span class="btn-icon">🔊</span>
+      <span class="btn-label">Read To Me!</span>
+    </button>
+  </div>
+
+  <div class="topic-nav">
+    <button class="topic-btn bf-topic-1 active-topic" onclick="showBFTopic('habitat', this)">🌸 Habitat</button>
+    <button class="topic-btn bf-topic-2" onclick="showBFTopic('diet', this)">🍃 Diet</button>
+    <button class="topic-btn bf-topic-3" onclick="showBFTopic('looks', this)">👀 Looks</button>
+    <button class="topic-btn bf-topic-4" onclick="showBFTopic('babies', this)">🥚 Life Cycle</button>
+    <button class="topic-btn bf-topic-5" onclick="showBFTopic('facts', this)">⭐ Fun Facts</button>
+    <button class="topic-btn" style="background:#0EA5E9;color:white;" onclick="showBFTopic('resources', this)">📚 Videos &amp; Books</button>
+  </div>
+
+  <!-- BF HABITAT -->
+  <div id="bf-habitat" class="content-section active-section">
+    <div class="content-card">
+      <h2>🌸 Where Do They Live?</h2>
+      <p>Butterflies and caterpillars live <strong>outdoors in nature</strong>! You can find them in or on:</p>
+      <ul>
+        <li data-icon="🌸">Gardens full of colorful flowers.</li>
+        <li data-icon="🌿">Meadows with tall grass and wildflowers.</li>
+        <li data-icon="🌳">Forests and woodlands.</li>
+        <li data-icon="🌍">Almost every continent on Earth — except Antarctica.</li>
+        <li data-icon="☀️">Warm, sunny places.</li>
+        <li data-icon="🍃">The plants they eat.</li>
+      </ul>
+    </div>
+    <div style="text-align:center; margin-bottom:20px;">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6pVRPcjlZ_BrrVOfSPnmnvgWItkcBG1gygA&s"
+           alt="Butterflies in a garden habitat"
+           style="width:100%; max-width:480px; border-radius:20px; box-shadow:0 8px 24px rgba(0,0,0,0.12);">
+      <p style="margin-top:10px; font-size:0.95rem; color:#888; font-weight:700;">Butterflies love sunny gardens and meadows!</p>
+    </div>
+    <div class="did-you-know" onclick="this.classList.toggle('revealed')">
+      <h3>💡 Did You Know?</h3>
+      <p class="tap-to-reveal">👆 Tap to find out!</p>
+      <p class="reveal-text">Some butterflies <strong>migrate</strong> — that means they travel thousands of miles to warmer places in winter! Monarch butterflies fly all the way to Mexico!</p>
+    </div>
+  </div>
+
+  <!-- BF DIET -->
+  <div id="bf-diet" class="content-section">
+    <div class="content-card">
+      <h2>🍃 What Do They Eat?</h2>
+      <p>Caterpillars and butterflies eat <strong>very different things</strong>! They are both <strong>herbivores</strong> — plant eaters! 🌿</p>
+      <div style="background:#F0FDF4; border-radius:16px; padding:18px; margin-bottom:14px;">
+        <p style="margin:0; font-weight:900; color:#166534; font-size:1.1rem;">🐛 Caterpillars eat:</p>
+        <p style="margin:6px 0 0; color:#166534; font-weight:700;">Leaves, leaves, and MORE leaves! They eat almost all day long to grow big enough to transform.</p>
+      </div>
+      <div style="background:#F5F3FF; border-radius:16px; padding:18px;">
+        <p style="margin:0; font-weight:900; color:#6B21A8; font-size:1.1rem;">🦋 Butterflies drink:</p>
+        <p style="margin:6px 0 0; color:#6B21A8; font-weight:700;">Sweet liquid called <strong>nectar</strong> from flowers! They use a long tongue called a <strong>proboscis</strong> (say: pro-BOS-sis) like a straw!</p>
+      </div>
+    </div>
+    <div class="did-you-know" onclick="this.classList.toggle('revealed')">
+      <h3>💡 Did You Know?</h3>
+      <p class="tap-to-reveal">👆 Tap to find out!</p>
+      <p class="reveal-text">Butterflies <strong>taste with their feet!</strong> When they land on a flower, their feet tell them right away if it tastes good!</p>
+    </div>
+    <div style="text-align:center; margin-bottom:20px;">
+      <img src="https://www.flipscience.ph/wp-content/uploads/2019/09/FF_FS_2020-1.jpg"
+           alt="A butterfly tasting with its feet on a flower"
+           style="width:100%; max-width:440px; border-radius:20px; box-shadow:0 8px 24px rgba(0,0,0,0.12);">
+      <p style="margin-top:10px; font-size:0.95rem; color:#888; font-weight:700;">Butterflies taste with their feet!</p>
+    </div>
+  </div>
+
+  <!-- BF LOOKS -->
+  <div id="bf-looks" class="content-section">
+    <div class="content-card">
+      <h2>👀 What Do They Look Like?</h2>
+    </div>
+    <div class="content-card" style="border-top: 5px solid #22C55E;">
+      <h2 style="color:#166534; font-size:1.5rem;">🐛 Caterpillars Look Like...</h2>
+      <ul>
+        <li data-icon="🟢">Long, segmented body with lots of sections.</li>
+        <li data-icon="🦵">6 true legs plus extra "prolegs" for gripping.</li>
+        <li data-icon="🎨">Many colors — green, brown, yellow, striped, spotted.</li>
+        <li data-icon="😮">Small head with tiny eyes and mouth for chewing.</li>
+        <li data-icon="📏">Usually 1–5 inches long.</li>
+      </ul>
+    </div>
+    <div style="text-align:center; margin-bottom:20px;">
+      <img src="https://i.pinimg.com/736x/d6/56/53/d65653ed5c0a4c8ff1f9ff79dc0f72d6.jpg"
+           alt="A colorful caterpillar on a leaf"
+           style="width:100%; max-width:400px; border-radius:20px; box-shadow:0 8px 24px rgba(0,0,0,0.12);">
+      <p style="margin-top:10px; font-size:0.95rem; color:#888; font-weight:700;">A real caterpillar!</p>
+    </div>
+    <div class="content-card" style="border-top: 5px solid #A855F7;">
+      <h2 style="color:#6B21A8; font-size:1.5rem;">🦋 Butterflies Look Like...</h2>
+      <ul>
+        <li data-icon="🌈">4 large, beautiful wings covered in tiny scales.</li>
+        <li data-icon="🔮">6 legs, 2 antennae (feelers) with little knobs at the ends.</li>
+        <li data-icon="🎨">Every butterfly has a different wing pattern.</li>
+        <li data-icon="👁️">Huge compound eyes that see many directions at once.</li>
+        <li data-icon="📏">Wings from 1 inch to 12 inches wide.</li>
+      </ul>
+    </div>
+    <div style="text-align:center; margin-bottom:20px;">
+      <img src="https://easyscienceforkids.com/wp-content/uploads/2013/04/main-parts-moths.jpg"
+           alt="Labeled diagram of butterfly body parts"
+           style="width:100%; max-width:480px; border-radius:20px; box-shadow:0 8px 24px rgba(0,0,0,0.12);">
+      <p style="margin-top:10px; font-size:0.95rem; color:#888; font-weight:700;">The parts of a butterfly!</p>
+    </div>
+  </div>
+
+  <!-- BF LIFE CYCLE -->
+  <div id="bf-babies" class="content-section">
+    <div class="content-card">
+      <h2>🥚 The Amazing Life Cycle!</h2>
+      <p>Butterflies go through <strong>4 magical stages</strong>! This special change is called <strong>metamorphosis</strong> (say: met-uh-MOR-foh-sis)!</p>
+    </div>
+    <div class="lifecycle" style="background:white; border-radius:20px; box-shadow:var(--shadow); margin:0 16px 16px; padding:24px 16px;">
+      <div class="lifecycle-step">
+        <span class="lifecycle-emoji">🥚</span>
+        <span class="lifecycle-label">1. Egg on a leaf</span>
+      </div>
+      <span class="lifecycle-arrow">→</span>
+      <div class="lifecycle-step">
+        <span class="lifecycle-emoji">🐛</span>
+        <span class="lifecycle-label">2. Caterpillar (larva) eats &amp; grows</span>
+      </div>
+      <span class="lifecycle-arrow">→</span>
+      <div class="lifecycle-step">
+        <img src="https://imgproxy.attic.sh/insecure/f:webp/q:90/w:1200/plain/https://attic.sh/poclgau7ri9x8aa0dqf46qelr87f"
+             alt="Chrysalis pupa"
+             style="width:56px; height:56px; object-fit:cover; border-radius:50%; border:3px solid #A855F7;">
+        <span class="lifecycle-label">3. Chrysalis (pupa) — changing inside!</span>
+      </div>
+      <span class="lifecycle-arrow">→</span>
+      <div class="lifecycle-step">
+        <span class="lifecycle-emoji">🦋</span>
+        <span class="lifecycle-label">4. Beautiful Butterfly!</span>
+      </div>
+    </div>
+    <div class="content-card">
+      <ul>
+        <li data-icon="🥚">A mama butterfly lays tiny eggs on a leaf.</li>
+        <li data-icon="🐛">A caterpillar hatches and eats to grow.</li>
+        <li data-icon="🔮">It forms a <strong>chrysalis</strong> — a protective case while it changes.</li>
+        <li data-icon="🦋">Inside, its whole body transforms into a butterfly.</li>
+        <li data-icon="⏰">This takes 10–14 days for most butterflies.</li>
+        <li data-icon="💧">The new butterfly pumps its wings with fluid before flying.</li>
+      </ul>
+    </div>
+    <div style="text-align:center; margin-bottom:20px;">
+      <img src="https://static.vecteezy.com/system/resources/thumbnails/017/476/113/small/metamorphosis-or-life-cycle-of-butterfly-from-eggs-caterpillar-pupa-to-a-butterfly-vector.jpg"
+           alt="Diagram of the butterfly life cycle showing egg, caterpillar, pupa, and butterfly"
+           style="width:100%; max-width:480px; border-radius:20px; box-shadow:0 8px 24px rgba(0,0,0,0.12);">
+      <p style="margin-top:10px; font-size:0.95rem; color:#888; font-weight:700;">The 4 stages of a butterfly's life!</p>
+    </div>
+    <div class="did-you-know" onclick="this.classList.toggle('revealed')">
+      <h3>💡 Did You Know?</h3>
+      <p class="tap-to-reveal">👆 Tap to find out!</p>
+      <p class="reveal-text">Inside the chrysalis, the caterpillar's body <strong>completely melts</strong> into a kind of soup — and then reforms into a butterfly! It's like real-life magic!</p>
+    </div>
+  </div>
+
+  <!-- BF FUN FACTS + QUIZ + NOTES + BADGE -->
+  <div id="bf-facts" class="content-section">
+    <div class="content-card">
+      <h2>⭐ Amazing Butterfly Facts!</h2>
+      <ul>
+        <li data-icon="❄️">Butterflies are cold-blooded — they need the sun to warm up before flying.</li>
+        <li data-icon="🌈">Butterfly wings are actually <strong>transparent</strong> (see-through) — the colors come from tiny scales.</li>
+        <li data-icon="👃">Butterflies smell with their antennae.</li>
+        <li data-icon="🦋">There are about 20,000 different species of butterflies in the world.</li>
+        <li data-icon="🗺️">The <strong>Monarch butterfly</strong> travels over 3,000 miles to migrate.</li>
+        <li data-icon="⏱️">Most adult butterflies only live for 2–4 weeks.</li>
+      </ul>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="quiz-card" id="bf-quiz">
+      <h2>🎯 Quick Quiz!</h2>
+      <p class="quiz-question" id="bf-q-text">What is the protective case called that a caterpillar forms before becoming a butterfly?</p>
+      <div class="quiz-options" id="bf-q-options">
+        <button class="quiz-option" onclick="checkAnswer(this, false, 'bf')">Cocoon</button>
+        <button class="quiz-option" onclick="checkAnswer(this, true, 'bf')">Chrysalis</button>
+        <button class="quiz-option" onclick="checkAnswer(this, false, 'bf')">Shell</button>
+        <button class="quiz-option" onclick="checkAnswer(this, false, 'bf')">Nest</button>
+      </div>
+      <div class="quiz-feedback" id="bf-feedback"></div>
+      <button class="quiz-next-btn" id="bf-next-btn" onclick="showBFBadge()">Great job! 🎉</button>
+    </div>
+
+    <!-- BF BADGE -->
+    <div class="badge-section" id="bf-badge" style="display:none;">
+      <div class="badge-card" style="border-color: #A855F7;">
+        <span class="badge-emoji">🦋</span>
+        <h2>Butterfly Expert!</h2>
+        <div class="badge-stars">⭐⭐⭐</div>
+        <p>Incredible! You learned all about caterpillars and butterflies!</p>
+        <button class="next-animal-btn" onclick="showPage('compare')">Compare Both Animals! 🔍</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BF RESOURCES -->
+  <div id="bf-resources" class="content-section">
+    <div class="content-card">
+      <h2>📺 Videos &amp; Books!</h2>
+    </div>
+
+    <a class="resource-card" href="https://www.youtube.com/watch?v=hYMGFsHca8A" target="_blank" rel="noopener">
+      <span class="resource-icon">▶️</span>
+      <div class="resource-info">
+        <span class="resource-type">VIDEO — YouTube (Time Lapse)</span>
+        <h3>Painted Lady Caterpillar to Butterfly Time Lapse</h3>
+        <p>Watch a real Painted Lady caterpillar transform into a beautiful butterfly! This time lapse makes the magic of metamorphosis easy to see.</p>
+      </div>
+    </a>
+
+    <a class="resource-card" href="https://www.youtube.com/watch?v=V5RSpMQQOpw" target="_blank" rel="noopener">
+      <span class="resource-icon">▶️</span>
+      <div class="resource-info">
+        <span class="resource-type">VIDEO — SciShow Kids (YouTube)</span>
+        <h3>How Does a Caterpillar Become a Butterfly?</h3>
+        <p>SciShow Kids explains metamorphosis with fun animation and clear narration. One of the best short videos for learning the life cycle!</p>
+      </div>
+    </a>
+
+    <a class="resource-card" href="https://www.youtube.com/watch?v=Q_axsM983nY" target="_blank" rel="noopener">
+      <span class="resource-icon">▶️</span>
+      <div class="resource-info">
+        <span class="resource-type">BOOK READ ALOUD — YouTube</span>
+        <h3>The Very Hungry Caterpillar</h3>
+        <p>The beloved Eric Carle classic read aloud! Teaches the life cycle with beautiful illustrations and a fun, familiar story.</p>
+      </div>
+    </a>
+
+    <a class="resource-card" href="https://www.youtube.com/watch?v=lItvNJ6YY98" target="_blank" rel="noopener">
+      <span class="resource-icon">▶️</span>
+      <div class="resource-info">
+        <span class="resource-type">BOOK READ ALOUD — YouTube</span>
+        <h3>From Caterpillar to Butterfly</h3>
+        <p>A read-aloud of this nonfiction favorite — follows a caterpillar all the way through metamorphosis with clear, simple language.</p>
+      </div>
+    </a>
+
+    <a class="resource-card" href="https://www.youtube.com/watch?v=6VtXa3OdxMk" target="_blank" rel="noopener">
+      <span class="resource-icon">▶️</span>
+      <div class="resource-info">
+        <span class="resource-type">BOOK READ ALOUD — National Geographic Kids (YouTube)</span>
+        <h3>National Geographic Kids Look and Learn: Caterpillar to Butterfly</h3>
+        <p>National Geographic's kid-friendly look at the butterfly life cycle with stunning real photos and simple facts read aloud.</p>
+      </div>
+    </a>
+
+    <a class="resource-card" href="https://kids.nationalgeographic.com/animals/invertebrates/facts/monarch-butterfly" target="_blank" rel="noopener">
+      <span class="resource-icon">📰</span>
+      <div class="resource-info">
+        <span class="resource-type">ARTICLE — National Geographic Kids</span>
+        <h3>Monarch Butterfly Facts</h3>
+        <p>Big photos, simple facts, and a short video about the famous Monarch butterfly — including their incredible migration journey!</p>
+      </div>
+    </a>
+
+    <a class="resource-card" href="https://drive.google.com/file/d/1x_jofFutEKnKffOEDsSU7pOffBwKI-M3/view?usp=sharing" target="_blank" rel="noopener">
+      <span class="resource-icon">📖</span>
+      <div class="resource-info">
+        <span class="resource-type">BOOK — Raz Kids Digital</span>
+        <h3>Butterfly Life Cycle</h3>
+        <p>A leveled reader walking through each stage of the butterfly life cycle with clear text and illustrations — perfect for 1st grade independent reading!</p>
+      </div>
+    </a>
+
+    <a class="resource-card" href="https://drive.google.com/file/d/1YPVMa3J5svgOSu-NWSjKUR5Z0DTqmIyq/view?usp=sharing" target="_blank" rel="noopener">
+      <span class="resource-icon">📖</span>
+      <div class="resource-info">
+        <span class="resource-type">BOOK — Raz Kids Digital</span>
+        <h3>Hello Butterfly</h3>
+        <p>A friendly, simple Raz Kids reader all about butterflies — great for beginning and early readers exploring on their own!</p>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- ===== COMPARE PAGE ===== -->
+<div id="page-compare" class="page">
+  <nav class="top-nav">
+    <button class="nav-home-btn" onclick="showPage('home')">🏠 Home</button>
+    <span class="nav-title">🔍 Compare</span>
+    <div class="nav-spacer"></div>
+  </nav>
+
+  <div class="compare-header">
+    <h1>🔍 Let's Compare!</h1>
+    <p>How are chicks and butterflies the same? How are they different?</p>
+  </div>
+
+  <div class="read-aloud-bar">
+    <button class="read-aloud-btn" id="compare-read-btn" onclick="toggleCompareReadAloud()">
+      <span class="btn-icon">🔊</span>
+      <span class="btn-label">Read To Me!</span>
+    </button>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-col">
+      <div class="compare-col-head">🐣 Chick</div>
+      <div class="compare-category">🏡 Home</div>
+      <div class="compare-row">Lives in a chicken coop on a farm 🌾</div>
+      <div class="compare-category">🍽️ Food</div>
+      <div class="compare-row">Eats seeds, bugs, grain — OMNIVORE</div>
+      <div class="compare-category">📏 Size Born</div>
+      <div class="compare-row">About the size of a fist! 👊</div>
+      <div class="compare-category">🥚 Born From</div>
+      <div class="compare-row">Hatches from an egg 🥚</div>
+      <div class="compare-category">🔄 Growing Up</div>
+      <div class="compare-row">Stays a bird — grows bigger feathers</div>
+      <div class="compare-category">👨‍👩‍👧 Parent Care</div>
+      <div class="compare-row">Mama hen keeps warm & protects 🐔</div>
+      <div class="compare-category">🗣️ Sound</div>
+      <div class="compare-row">Cheep! Cheep! Cluck cluck! 🔊</div>
+    </div>
+    <div class="compare-col">
+      <div class="compare-col-head">🦋 Butterfly</div>
+      <div class="compare-category">🏡 Home</div>
+      <div class="compare-row">Lives in gardens, meadows & forests 🌸</div>
+      <div class="compare-category">🍽️ Food</div>
+      <div class="compare-row">Drinks flower nectar — HERBIVORE</div>
+      <div class="compare-category">📏 Size Born</div>
+      <div class="compare-row">Starts as a tiny, tiny egg! 🔬</div>
+      <div class="compare-category">🥚 Born From</div>
+      <div class="compare-row">Hatches from an egg 🥚</div>
+      <div class="compare-category">🔄 Growing Up</div>
+      <div class="compare-row">TRANSFORMS completely! (metamorphosis!)</div>
+      <div class="compare-category">👨‍👩‍👧 Parent Care</div>
+      <div class="compare-row">Mama lays eggs, then no parenting</div>
+      <div class="compare-category">🗣️ Sound</div>
+      <div class="compare-row">Silent — no sounds! 🔇</div>
+    </div>
+  </div>
+
+  <div class="same-section">
+    <div class="same-card">
+      <h2>💚 How They Are THE SAME!</h2>
+      <ul>
+        <li>Both start as eggs! 🥚🥚</li>
+        <li>Both hatch from their eggs</li>
+        <li>Both are animals</li>
+        <li>Both have a mother</li>
+        <li>Both grow and change as they get older</li>
+        <li>Both can be found in nature!</li>
+        <li>Both have special features to protect themselves</li>
+      </ul>
+    </div>
+
+    <!-- REFLECTION -->
+    <div class="notes-card" style="margin-top:20px;">
+      <h2>💭 Think About It!</h2>
+      <div class="note-prompt">
+        <label>Which animal would you want to learn more about and why?</label>
+        <textarea placeholder="Write your thinking here..."></textarea>
+      </div>
+      <div class="note-prompt">
+        <label>What surprised you the most about these animals?</label>
+        <textarea placeholder="Write your thinking here..."></textarea>
+      </div>
+      <div class="note-prompt">
+        <label>What is one way chicks and butterflies are the same?</label>
+        <textarea placeholder="Write your thinking here..."></textarea>
+      </div>
+      <button class="save-notes-btn" onclick="showFinalBadge()">✅ I'm Done Comparing!</button>
+    </div>
+
+    <div class="badge-section" id="final-badge" style="display:none;">
+      <div class="badge-card" style="border-color: #22C55E;">
+        <span class="badge-emoji">🌟</span>
+        <h2>Super Researcher!</h2>
+        <div class="badge-stars">⭐⭐⭐⭐⭐</div>
+        <p>You are an AMAZING animal researcher! You explored chicks, butterflies, AND compared them both!</p>
+        <button class="next-animal-btn" style="background:linear-gradient(135deg,#FFD93D,#FF8C42)" onclick="showPage('home')">🏠 Back to Home!</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== BOTTOM NAV ===== -->
+<nav class="bottom-nav" id="bottom-nav">
+  <button class="bottom-nav-btn active-nav" id="nav-home" onclick="showPage('home')">
+    <span class="icon">🏠</span>
+    <span>Home</span>
+  </button>
+  <button class="bottom-nav-btn" id="nav-chick" onclick="showPage('chick')">
+    <span class="icon">🐣</span>
+    <span>Chicks</span>
+  </button>
+  <button class="bottom-nav-btn" id="nav-butterfly" onclick="showPage('butterfly')">
+    <span class="icon">🦋</span>
+    <span>Butterflies</span>
+  </button>
+  <button class="bottom-nav-btn" id="nav-compare" onclick="showPage('compare')">
+    <span class="icon">🔍</span>
+    <span>Compare</span>
+  </button>
+</nav>
+
+<script>
+  // ===== PAGE NAVIGATION =====
+  function showPage(page) {
+    stopSpeech(); // stop any reading when navigating
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    window.scrollTo(0, 0);
+
+    document.querySelectorAll('.bottom-nav-btn').forEach(b => b.classList.remove('active-nav'));
+    const navBtn = document.getElementById('nav-' + page);
+    if (navBtn) navBtn.classList.add('active-nav');
+  }
+
+  // ===== CHICK TOPIC NAV =====
+  const chickTopicOrder = ['habitat','diet','looks','babies','facts','resources'];
+  function showChickTopic(topic, btn) {
+    stopSpeech();
+    document.querySelectorAll('#page-chick .content-section').forEach(s => s.classList.remove('active-section'));
+    document.getElementById('chick-' + topic).classList.add('active-section');
+
+    document.querySelectorAll('#page-chick .topic-btn').forEach(b => b.classList.remove('active-topic'));
+    btn.classList.add('active-topic');
+
+    const idx = chickTopicOrder.indexOf(topic);
+    document.getElementById('chick-progress-fill').style.width = ((idx+1)/5*100) + '%';
+
+    window.scrollTo(0, 0);
+  }
+
+  // ===== BUTTERFLY TOPIC NAV =====
+  const bfTopicOrder = ['habitat','diet','looks','babies','facts','resources'];
+  function showBFTopic(topic, btn) {
+    stopSpeech();
+    document.querySelectorAll('#page-butterfly .content-section').forEach(s => s.classList.remove('active-section'));
+    document.getElementById('bf-' + topic).classList.add('active-section');
+
+    document.querySelectorAll('#page-butterfly .topic-btn').forEach(b => b.classList.remove('active-topic'));
+    btn.classList.add('active-topic');
+
+    const idx = bfTopicOrder.indexOf(topic);
+    document.getElementById('bf-progress-fill').style.width = ((idx+1)/5*100) + '%';
+
+    window.scrollTo(0, 0);
+  }
+
+  // ===== QUIZ =====
+  function checkAnswer(btn, isCorrect, animal) {
+    const prefix = animal === 'chick' ? 'chick' : 'bf';
+    const feedback = document.getElementById(prefix + '-feedback');
+    const nextBtn = document.getElementById(prefix + '-next-btn');
+    const options = btn.closest('.quiz-options');
+
+    options.querySelectorAll('.quiz-option').forEach(b => b.disabled = true);
+
+    if (isCorrect) {
+      btn.classList.add('correct');
+      feedback.textContent = '🎉 Amazing! That\'s right!';
+      feedback.className = 'quiz-feedback correct-fb show';
+      speakText('Amazing! That is right! Great job!');
+      launchConfetti();
+    } else {
+      btn.classList.add('wrong');
+      // highlight the correct button (the one whose onclick contains true)
+      options.querySelectorAll('.quiz-option').forEach(b => {
+        if (b.getAttribute('onclick') && b.getAttribute('onclick').includes('true')) {
+          b.classList.add('correct');
+        }
+      });
+      feedback.textContent = '🤔 Not quite — but great try! Look for the green answer!';
+      feedback.className = 'quiz-feedback wrong-fb show';
+      speakText('Not quite, but great try! Look for the green answer!');
+    }
+    nextBtn.classList.add('show');
+  }
+
+  function showChickNotes() {
+    document.getElementById('chick-notes').style.display = 'block';
+    document.getElementById('chick-notes').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function showBFNotes() {
+    document.getElementById('bf-notes').style.display = 'block';
+    document.getElementById('bf-notes').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function showChickBadge() {
+    document.getElementById('chick-badge').style.display = 'block';
+    document.getElementById('chick-badge').scrollIntoView({ behavior: 'smooth' });
+    speakText('Amazing work! You are now a Chick Expert! You earned three stars!');
+    launchConfetti();
+  }
+
+  function showBFBadge() {
+    document.getElementById('bf-badge').style.display = 'block';
+    document.getElementById('bf-badge').scrollIntoView({ behavior: 'smooth' });
+    speakText('Incredible! You are now a Butterfly Expert! You earned three stars!');
+    launchConfetti();
+  }
+
+  function showFinalBadge() {
+    document.getElementById('final-badge').style.display = 'block';
+    document.getElementById('final-badge').scrollIntoView({ behavior: 'smooth' });
+    speakText('You are an amazing animal researcher! You explored chicks, butterflies, and compared them both! Five stars!');
+    launchConfetti();
+  }
+
+  // ===== FACT CHIP FLIP =====
+  function flipChip(chip, revealText) {
+    if (!chip.classList.contains('flipped')) {
+      const original = chip.innerHTML;
+      chip.dataset.original = original;
+      chip.innerHTML = revealText;
+      chip.classList.add('flipped');
+      speakText(revealText);
+    } else {
+      chip.innerHTML = chip.dataset.original;
+      chip.classList.remove('flipped');
+      stopSpeech();
+    }
+  }
+
+  // ===== READ ALOUD ENGINE =====
+  let currentUtterance = null;
+  let activeSpeakBtn = null;
+
+  function stripEmoji(text) {
+    return text
+      .replace(/[\u{1F300}-\u{1FAFF}]/gu, '')
+      .replace(/[\u{2600}-\u{27BF}]/gu, '')
+      .replace(/[\u{FE00}-\u{FE0F}]/gu, '')
+      .replace(/[\u{1F000}-\u{1F02F}]/gu, '')
+      .replace(/[\u200D\u20E3]/gu, '')
+      // Pronunciation fixes
+      .replace(/\bchicken coop\b/gi, 'chicken coop')   // keep as-is, browser mispronounces 'co-op'
+      .replace(/\bcoops\b/gi, 'chicken coops')
+      .replace(/\bcoop\b/gi, 'chicken coop')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+  }
+
+  function speakText(text) {
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const clean = stripEmoji(text);
+    if (!clean) return;
+    const utt = new SpeechSynthesisUtterance(clean);
+    utt.rate = 0.88;
+    utt.pitch = 1.1;
+    utt.volume = 1;
+    const voices = window.speechSynthesis.getVoices();
+    const preferred = voices.find(v =>
+      v.name.includes('Samantha') || v.name.includes('Karen') ||
+      v.name.includes('Google US English') || v.name.includes('en-US')
+    );
+    if (preferred) utt.voice = preferred;
+    currentUtterance = utt;
+    window.speechSynthesis.speak(utt);
+    return utt;
+  }
+
+  function stopSpeech() {
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    currentUtterance = null;
+    // reset all read-aloud buttons
+    document.querySelectorAll('.read-aloud-btn, .card-read-btn').forEach(b => {
+      b.classList.remove('speaking');
+      const label = b.querySelector('.btn-label');
+      if (label) label.textContent = b.classList.contains('card-read-btn') ? 'Read!' : 'Read To Me!';
+      const icon = b.querySelector('.btn-icon');
+      if (icon) icon.textContent = '🔊';
+    });
+    activeSpeakBtn = null;
+  }
+
+  // Collect readable text from the currently visible content section
+  function getActiveCardText(prefix) {
+    const section = document.querySelector(`#${prefix}-page .content-section.active-section`) ||
+                    document.querySelector(`#page-${prefix === 'chick' ? 'chick' : 'butterfly'} .content-section.active-section`);
+    if (!section) return '';
+    // grab headings and text, skip aria-hidden / icon content
+    const parts = [];
+    section.querySelectorAll('h2, p, li, .quiz-question').forEach(el => {
+      const t = el.innerText || el.textContent;
+      if (t && t.trim().length > 2) parts.push(t.trim());
+    });
+    return parts.join('. ');
+  }
+
+  function togglePageReadAloud(prefix) {
+    const btnId = prefix + '-read-btn';
+    const btn = document.getElementById(btnId);
+    const label = btn.querySelector('.btn-label');
+    const icon = btn.querySelector('.btn-icon');
+
+    if (window.speechSynthesis && window.speechSynthesis.speaking) {
+      stopSpeech();
+      return;
+    }
+
+    const text = getActiveCardText(prefix);
+    if (!text) return;
+
+    btn.classList.add('speaking');
+    label.textContent = 'Stop Reading';
+    icon.textContent = '⏹';
+    activeSpeakBtn = btn;
+
+    const utt = speakText(text);
+    if (utt) {
+      utt.onend = () => {
+        btn.classList.remove('speaking');
+        label.textContent = 'Read To Me!';
+        icon.textContent = '🔊';
+        activeSpeakBtn = null;
+      };
+      utt.onerror = () => {
+        btn.classList.remove('speaking');
+        label.textContent = 'Read To Me!';
+        icon.textContent = '🔊';
+      };
+    }
+  }
+
+  // Read a specific card's text (for card-level buttons)
+  function readCard(btn, cardSelector) {
+    const card = document.querySelector(cardSelector) || btn.closest('.content-card, .did-you-know, .notes-card');
+    if (!card) return;
+
+    const label = btn.querySelector('.btn-label');
+    const icon = btn.querySelector('.btn-icon');
+
+    if (window.speechSynthesis && window.speechSynthesis.speaking && activeSpeakBtn === btn) {
+      stopSpeech();
+      return;
+    }
+    stopSpeech();
+
+    const parts = [];
+    card.querySelectorAll('h2, p, li').forEach(el => {
+      const t = el.innerText || el.textContent;
+      if (t && t.trim().length > 2) parts.push(t.trim());
+    });
+    const text = parts.join('. ');
+    if (!text) return;
+
+    btn.classList.add('speaking');
+    if (label) label.textContent = 'Stop';
+    if (icon) icon.textContent = '⏹';
+    activeSpeakBtn = btn;
+
+    const utt = speakText(text);
+    if (utt) {
+      utt.onend = () => {
+        btn.classList.remove('speaking');
+        if (label) label.textContent = 'Read!';
+        if (icon) icon.textContent = '🔊';
+        activeSpeakBtn = null;
+      };
+      utt.onerror = () => {
+        btn.classList.remove('speaking');
+        if (label) label.textContent = 'Read!';
+        if (icon) icon.textContent = '🔊';
+      };
+    }
+  }
+
+  function toggleCompareReadAloud() {
+    const btn = document.getElementById('compare-read-btn');
+    const label = btn.querySelector('.btn-label');
+    const icon = btn.querySelector('.btn-icon');
+
+    if (window.speechSynthesis && window.speechSynthesis.speaking) {
+      stopSpeech();
+      return;
+    }
+
+    const parts = [];
+    document.querySelectorAll('#page-compare .compare-row, #page-compare .same-card li, #page-compare .compare-col-head').forEach(el => {
+      const t = el.innerText || el.textContent;
+      if (t && t.trim().length > 2) parts.push(t.trim());
+    });
+    const text = parts.join('. ');
+    if (!text) return;
+
+    btn.classList.add('speaking');
+    label.textContent = 'Stop Reading';
+    icon.textContent = '⏹';
+    activeSpeakBtn = btn;
+
+    const utt = speakText(text);
+    if (utt) {
+      utt.onend = () => {
+        btn.classList.remove('speaking');
+        label.textContent = 'Read To Me!';
+        icon.textContent = '🔊';
+        activeSpeakBtn = null;
+      };
+      utt.onerror = () => {
+        btn.classList.remove('speaking');
+        label.textContent = 'Read To Me!';
+        icon.textContent = '🔊';
+      };
+    }
+  }
+
+  // Pre-load voices (some browsers need this trigger)
+  window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
+
+  // ===== CONFETTI =====
+  function launchConfetti() {
+    const container = document.getElementById('confetti');
+    container.innerHTML = '';
+    container.classList.add('show');
+    const colors = ['#FFD93D','#FF8C42','#A855F7','#22C55E','#3B82F6','#EF4444','#F59E0B'];
+    for (let i = 0; i < 60; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.cssText = `
+        left: ${Math.random()*100}%;
+        top: -20px;
+        background: ${colors[Math.floor(Math.random()*colors.length)]};
+        width: ${8+Math.random()*10}px;
+        height: ${8+Math.random()*10}px;
+        border-radius: ${Math.random()>0.5?'50%':'2px'};
+        animation-delay: ${Math.random()*1.5}s;
+        animation-duration: ${2+Math.random()*1.5}s;
+      `;
+      container.appendChild(piece);
+    }
+    setTimeout(() => { container.classList.remove('show'); container.innerHTML = ''; }, 4000);
+  }
+</script>
+</body>
+</html>
